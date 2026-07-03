@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gram Arogya helps rural citizens in Indore Division find doctors, hospitals, Jan Aushadhi Kendras, ambulances, labs, blood banks, and video consultation.">
+  <meta name="theme-color" content="#0f8a5f">
+  <title>Gram Arogya | ग्राम आरोग्य</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="loader" id="loader" role="status" aria-live="polite"><span></span><p data-i18n="loading">सेवा लोड हो रही है...</p></div>
+
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Gram Arogya home">
+        <span class="brand-mark">GA</span>
+        <span><strong>Gram Arogya</strong><small>ग्राम आरोग्य</small></span>
+      </a>
+      <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#doctors" data-i18n="navDoctors">Doctors</a>
+        <a href="#hospitals" data-i18n="navHospitals">Hospitals</a>
+        <a href="#jan-aushadhi" data-i18n="navJan">Jan Aushadhi</a>
+        <a href="#stores" data-i18n="navStores">Medical Stores</a>
+        <a href="#emergency" data-i18n="navEmergency">Emergency</a>
+        <a href="#schemes" data-i18n="navSchemes">Health Schemes</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="chip-button" id="langToggle" type="button" aria-label="Switch language">हिं/EN</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+        <button class="ghost-button" type="button" data-i18n="login">Login</button>
+        <button class="primary-button compact" type="button" data-i18n="register">Register</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-band" id="home" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="eyebrow">Indore Division Rural Healthcare Discovery</p>
+        <h1 id="heroTitle">Gram Arogya <span>ग्राम आरोग्य</span></h1>
+        <p class="hero-copy" data-i18n="tagline">अब स्वास्थ्य से रहो निडर, क्योंकि आ रहा है ग्राम आरोग्य आपके घर।</p>
+        <form class="search-shell" id="globalSearch" role="search">
+          <label class="visually-hidden" for="searchInput">Search healthcare services</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Search Doctor, Disease, Hospital, Medicine, Village..." aria-describedby="suggestionHelp">
+          <button class="icon-button" type="button" id="voiceBtn" aria-label="Voice search">◉</button>
+          <button class="ghost-button locate-btn" type="button" id="locationBtn" data-i18n="currentLocation">Current Location</button>
+          <button class="danger-button" type="button" data-open-emergency data-i18n="emergency">Emergency</button>
+          <div class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions"></div>
+        </form>
+        <p id="suggestionHelp" class="visually-hidden">Type a doctor, disease, hospital, medicine, or village name.</p>
+        <div class="hero-ctas">
+          <a class="primary-button" href="#doctors" data-i18n="findDoctor">Find Doctor</a>
+          <a class="secondary-button" href="#hospitals" data-i18n="findHospital">Find Hospital</a>
+          <a class="ghost-button" href="#video-consult" data-i18n="bookAppointment">Book Appointment</a>
+        </div>
+      </div>
+      <div class="hero-cards" aria-label="Service highlights">
+        <article class="floating-card"><span>24x7</span><strong>108 Ambulance</strong><small>ETA 12 min</small></article>
+        <article class="floating-card delay-1"><span>4.8</span><strong>District Hospital Indore</strong><small>Emergency open</small></article>
+        <article class="floating-card delay-2"><span>₹0</span><strong>Ayushman Bharat</strong><small>Scheme support</small></article>
+      </div>
+    </section>
+
+    <section class="filters surface" aria-labelledby="filterTitle">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="smartFilters">Smart Search Filters</p>
+        <h2 id="filterTitle" data-i18n="filterTitle">Find care near your village</h2>
+      </div>
+      <div class="filter-grid">
+        <label>District<select id="districtFilter"></select></label>
+        <label>Tehsil<select id="tehsilFilter"></select></label>
+        <label>Village<select id="villageFilter"></select></label>
+        <label>Doctor Type<select id="typeFilter"></select></label>
+        <label>Disease<select id="diseaseFilter"></select></label>
+        <label>Symptoms<select id="symptomFilter"></select></label>
+        <label>Hospital Type<select id="hospitalTypeFilter"></select></label>
+        <label>Distance<select id="distanceFilter"><option>5 KM</option><option>10 KM</option><option>20 KM</option><option>50 KM</option><option>100 KM</option></select></label>
+        <label>Consultation Fee<select id="feeFilter"><option>Free</option><option>₹100</option><option>₹300</option><option>₹500</option><option>₹1000+</option></select></label>
+        <label>Rating<select id="ratingFilter"><option>Any Rating</option><option>4.5+</option><option>4.0+</option><option>3.5+</option></select></label>
+      </div>
+      <div class="toggle-row" aria-label="Availability filters">
+        <label><input type="checkbox" checked> Open Now</label>
+        <label><input type="checkbox"> 24x7</label>
+        <label><input type="checkbox"> Video Consultation</label>
+        <label><input type="checkbox"> Government</label>
+        <label><input type="checkbox"> Private</label>
+        <label><input type="checkbox"> Ayush</label>
+        <button class="primary-button compact" id="applyFilters" type="button">Apply Filters</button>
+      </div>
+    </section>
+
+    <section class="section-band" aria-labelledby="servicesTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Quick Services</p>
+        <h2 id="servicesTitle">One tap healthcare access</h2>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="surface" id="doctors" aria-labelledby="doctorsTitle">
+      <div class="section-heading row-heading">
+        <div><p class="eyebrow">Featured Doctors</p><h2 id="doctorsTitle">Available doctors near you</h2></div>
+        <button class="ghost-button" id="showMoreDoctors" type="button">Show More</button>
+      </div>
+      <div class="cards-grid" id="doctorGrid"></div>
+    </section>
+
+    <section class="section-band compact-section" aria-labelledby="categoriesTitle">
+      <div class="section-heading"><p class="eyebrow">Doctor Categories</p><h2 id="categoriesTitle">Choose by specialty</h2></div>
+      <div class="category-strip" id="categoryStrip"></div>
+    </section>
+
+    <section class="surface" id="hospitals" aria-labelledby="hospitalTitle">
+      <div class="section-heading"><p class="eyebrow">Hospitals</p><h2 id="hospitalTitle">Government, private, PHC, CHC and Ayush care</h2></div>
+      <div class="tabs" role="tablist" aria-label="Hospital categories">
+        <button class="tab active" data-hospital-tab="All" type="button">All</button>
+        <button class="tab" data-hospital-tab="Government" type="button">Government</button>
+        <button class="tab" data-hospital-tab="Private" type="button">Private</button>
+        <button class="tab" data-hospital-tab="PHC" type="button">PHC</button>
+        <button class="tab" data-hospital-tab="CHC" type="button">CHC</button>
+        <button class="tab" data-hospital-tab="Ayush" type="button">Ayush</button>
+      </div>
+      <div class="cards-grid hospital-grid" id="hospitalGrid"></div>
+    </section>
+
+    <section class="split-section" id="jan-aushadhi">
+      <div class="surface" aria-labelledby="janTitle">
+        <div class="section-heading"><p class="eyebrow">Jan Aushadhi</p><h2 id="janTitle">Affordable medicines nearby</h2></div>
+        <div class="stack-list" id="janList"></div>
+      </div>
+      <div class="surface" id="stores" aria-labelledby="storeTitle">
+        <div class="section-heading"><p class="eyebrow">Medical Stores</p><h2 id="storeTitle">24x7 and home delivery options</h2></div>
+        <div class="stack-list" id="storeList"></div>
+      </div>
+    </section>
+
+    <section class="emergency-section" id="emergency" aria-labelledby="emergencyTitle">
+      <div class="section-heading"><p class="eyebrow">Emergency Mode</p><h2 id="emergencyTitle">Immediate help with one click</h2></div>
+      <div class="emergency-grid">
+        <article><strong>108</strong><span>Emergency Ambulance</span><button class="danger-button">Call 108</button></article>
+        <article><strong>102</strong><span>Mother & Child Ambulance</span><button class="danger-button">Call 102</button></article>
+        <article><strong>12 min</strong><span>Nearest Ambulance ETA</span><button class="secondary-button">Track</button></article>
+        <article><strong>2.4 KM</strong><span>Nearest Hospital</span><button class="secondary-button">Directions</button></article>
+      </div>
+      <div class="cards-grid mini-grid" id="ambulanceGrid"></div>
+    </section>
+
+    <section class="surface" id="video-consult" aria-labelledby="videoTitle">
+      <div class="section-heading"><p class="eyebrow">Video Consultation</p><h2 id="videoTitle">Doctor and patient dashboards</h2></div>
+      <div class="dashboard-grid">
+        <article class="video-panel">
+          <div class="video-screen"><span>Dr. Meera Patel</span><small>Connected • 08:42</small></div>
+          <div class="call-controls"><button>Mute</button><button>Chat</button><button class="danger-button">End</button><button>Rx</button></div>
+        </article>
+        <article class="dashboard-card"><h3>Patient Dashboard</h3><ul><li>Upcoming Appointments</li><li>Medical Reports</li><li>Prescriptions</li><li>Saved Doctors</li><li>Family Members</li></ul></article>
+        <article class="dashboard-card"><h3>Doctor Dashboard</h3><ul><li>Today's Schedule</li><li>Video Consultation</li><li>Prescription Screen</li><li>Availability Toggle</li><li>Notifications</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section-band" id="awareness" aria-labelledby="awarenessTitle">
+      <div class="section-heading"><p class="eyebrow">Health Awareness</p><h2 id="awarenessTitle">Trusted guidance for village families</h2></div>
+      <div class="article-grid" id="articleGrid"></div>
+    </section>
+
+    <section class="split-section" id="schemes">
+      <div class="surface">
+        <div class="section-heading"><p class="eyebrow">Government Health Schemes</p><h2>Benefits and camps</h2></div>
+        <div class="scheme-list" id="schemeList"></div>
+      </div>
+      <div class="surface">
+        <div class="section-heading"><p class="eyebrow">Blood Banks & Labs</p><h2>Diagnostics support</h2></div>
+        <div class="stack-list" id="diagnosticList"></div>
+      </div>
+    </section>
+
+    <section class="surface" aria-labelledby="trustTitle">
+      <div class="section-heading"><p class="eyebrow">Testimonials</p><h2 id="trustTitle">Village success stories</h2></div>
+      <div class="testimonial-grid" id="testimonialGrid"></div>
+    </section>
+
+    <section class="section-band faq-section" aria-labelledby="faqTitle">
+      <div class="section-heading"><p class="eyebrow">FAQ</p><h2 id="faqTitle">Common healthcare questions</h2></div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <section class="surface about-contact" id="about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Built for Indore Division villages</h2>
+        <p>Gram Arogya is a demo-ready healthcare discovery interface for Indore, Dhar, Khargone, Barwani, Alirajpur, Jhabua, Khandwa, and Burhanpur, designed for fast scanning, large touch targets, bilingual use, and emergency-first access.</p>
+      </div>
+      <form id="contact" class="contact-form" aria-label="Contact form">
+        <label>Name<input type="text" placeholder="Your name"></label>
+        <label>Phone<input type="tel" placeholder="+91 98765 43210"></label>
+        <label>Message<textarea rows="4" placeholder="How can Gram Arogya help?"></textarea></label>
+        <button class="primary-button" type="button">Send Request</button>
+      </form>
+    </section>
+  </main>
+
+  <button class="sos-button" type="button" data-open-emergency aria-label="Open emergency help">SOS</button>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="emergency-dialog" id="emergencyDialog" aria-labelledby="dialogTitle">
+    <form method="dialog">
+      <button class="close-button" aria-label="Close emergency popup">×</button>
+      <h2 id="dialogTitle">Emergency Help</h2>
+      <p>Nearest hospital: District Hospital Indore • 2.4 KM • Emergency open</p>
+      <div class="dialog-actions">
+        <button class="danger-button" value="call108">Call 108</button>
+        <button class="secondary-button" value="family">Call Family</button>
+        <button class="ghost-button" value="location">Share Location</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div><strong>Gram Arogya</strong><p>Emergency: 108 • Ambulance: 102 • Blood: 104</p></div>
+    <div><a href="#doctors">Doctors</a><a href="#hospitals">Hospitals</a><a href="#schemes">Schemes</a><a href="#contact">Contact</a></div>
+    <div><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="https://www.nha.gov.in/" rel="noreferrer">NHA</a><a href="https://janaushadhi.gov.in/" rel="noreferrer">Jan Aushadhi</a></div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/hospital.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

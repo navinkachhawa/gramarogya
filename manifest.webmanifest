@@ -1,0 +1,10 @@
+{
+  "name": "Gram Arogya",
+  "short_name": "Gram Arogya",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6faf8",
+  "theme_color": "#0f8a5f",
+  "description": "Rural healthcare discovery for Indore Division.",
+  "icons": []
+}

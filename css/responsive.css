@@ -1,0 +1,49 @@
+@media (max-width: 1180px) {
+  .nav-links {
+    position: fixed;
+    inset: 76px 1rem auto 1rem;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: inline-flex; margin-left: auto; }
+  .nav-actions { margin-left: 0; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-cards { min-height: 300px; }
+  .filter-grid { grid-template-columns: repeat(3, 1fr); }
+  .service-grid, .cards-grid, .article-grid, .testimonial-grid, .emergency-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .navbar { flex-wrap: wrap; }
+  .nav-actions { width: 100%; justify-content: space-between; }
+  .search-shell { grid-template-columns: 1fr auto; }
+  .search-shell .locate-btn, .search-shell .danger-button { grid-column: span 1; }
+  .filter-grid, .service-grid, .cards-grid, .article-grid, .testimonial-grid, .dashboard-grid, .emergency-grid, .mini-grid, .split-section, .about-contact, .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row-heading { align-items: start; }
+  .dashboard-grid .video-panel { grid-column: 1 / -1; }
+}
+
+@media (max-width: 620px) {
+  .section-band, .surface, .split-section, .emergency-section { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .hero { padding-top: 2rem; }
+  .hero h1 { font-size: 2.55rem; }
+  .hero-bg { inset: 0.4rem; }
+  .search-shell, .filter-grid, .service-grid, .cards-grid, .article-grid, .testimonial-grid, .dashboard-grid, .emergency-grid, .mini-grid, .split-section, .about-contact, .footer {
+    grid-template-columns: 1fr;
+  }
+  .search-shell .locate-btn, .search-shell .danger-button { grid-column: 1 / -1; }
+  .hero-cards { min-height: 430px; }
+  .floating-card { left: 0 !important; right: auto !important; width: 100%; }
+  .card-actions { grid-template-columns: 1fr 1fr; }
+  .row-heading { display: grid; }
+  .sos-button { width: 62px; height: 62px; }
+}
